@@ -29,6 +29,14 @@
       .tabz-feature a:hover, #home-section .tabz-link:hover, #about-section .tabz-link:hover {color:white;text-decoration:underline}
       .tabz-feature .exp-stats {flex-wrap:wrap; gap:20px 32px}
       .tabz-feature .exp-stat span {display:block;color:#cfd6e4}
+      @media(max-width:991px) {
+        .cover-v1#home-section .container > .row {padding-top:95px}
+        .cover-v1#home-section {background-size:auto 39%;background-position:center bottom 24px}
+        #home-section .tabz-role {margin-bottom:0;font-size:11px}
+      }
+      @media(max-width:991px) and (max-height:680px) {
+        .cover-v1#home-section {background-size:auto 32%;background-position:right bottom}
+      }
     </style>
   </head>
   <body data-spy="scroll" data-target=".site-nav-target" data-offset="200">
@@ -103,12 +111,11 @@
               <h1 class="heading gsap-reveal-hero">Tabish Syed</h1>
               <h2 class="subheading gsap-reveal-hero">I build autonomous AI teams that work together to automate your business.</h2>
               <a href="#agentops-hq" class="tabz-link">Creator of AgentOps HQ ↓</a>
+              <div class="mt-3"><button type="button" class="btn btn-outline-pill btn-custom-light" id="portfolio-chat-hero-open">Ask about my AI projects ↗</button></div>
             </div>
 
           </div>
-          <div class="portfolio-chat-hero-wrap">
-            <button type="button" class="portfolio-chat-hero" id="portfolio-chat-hero-open">Ask my portfolio assistant <span aria-hidden="true">↗</span></button>
-          </div>
+
         </div>
 
 
@@ -574,7 +581,7 @@
 
     <script src="js/scripts-dist.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/chatbot.js?v=agentops"></script>
+    <script src="js/chatbot.js?v=ff0aeab"></script>
 
   </body>
 </html>
