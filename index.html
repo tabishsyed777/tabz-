@@ -55,6 +55,118 @@
         body .cover-v1#home-section {--size:min(53vw,28svh,265px);--y:calc(100% - var(--size)*.63 - 114px)}
         #home-section .companion {width:clamp(67px,calc(var(--size)*.34),90px)}
       }
+      .unslate_co--site-inner {overflow-x:clip}
+      .resume-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+      .resume-download{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 20px;border:1px solid #86dbff9c;border-radius:32px;color:#c3efff;font:600 15px system-ui,sans-serif}
+      .resume-download:hover,.resume-download:focus-visible{background:#72e8ff18;border-color:#7eeaff;color:white;transform:translateY(-3px)}
+      @media(max-width:991.98px){
+        .resume-actions{justify-content:center}
+        .resume-download{font-size:14px;min-height:46px}
+      }
+      @media(max-width:480px){
+        .resume-actions{flex-direction:column}
+        #home-section.cover-v1 .container,#home-section.cover-v1 .container>.row{min-height:calc(570px + var(--size)*1.16)}
+      }
+#ai-team {
+  position:relative;isolation:isolate;overflow:hidden;padding:80px 0 70px;
+  background:radial-gradient(ellipse at 50% 46%,#11295477,transparent 67%);
+}
+#ai-team::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(#93cafa35 .8px,transparent 1.2px) center/21px 21px;
+  mask-image:radial-gradient(ellipse,#000 8%,transparent 75%);
+}
+.team-head {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+#ai-team h2 {margin:0;font-weight:750;letter-spacing:-.045em}
+.team-head .tabz-role {margin:0 0 8px}
+.team-switch {border-radius:30px;display:flex;gap:3px;border:1px solid #8aaaf348;padding:4px;background:#080e20}
+.team-switch button {
+  background:transparent;border:0;color:#bccce7;font:600 14px system-ui,sans-serif;
+  cursor:pointer;border-radius:24px;padding:10px 16px;display:flex;gap:8px;align-items:center;
+  transition:color .25s,background .25s;
+}
+.team-switch button:hover {color:#fff}
+.team-switch button[aria-pressed=true] {background:#a3e7ff;color:#091b36}
+.team-switch svg {width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+#ai-team [hidden] {display:none!important}
+.team-chart {--wire:#548aca;--branch:32px;text-align:center;padding-top:6px}
+#ai-team ul {list-style:none;margin:0;padding:0}
+.team-node {position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin:auto}
+.team-node img {width:57px;border-radius:50%}
+.team-node span {text-align:left}
+.team-node strong,.crew strong {display:block;font-size:17px;line-height:1.3;font-weight:650;color:#f4f8ff}
+.team-node small,.crew small {display:block;font-size:13px;line-height:1.4;color:#a9c2df;margin-top:3px}
+.team-node.lead {
+  border-radius:22px;max-width:255px;margin-top:38px;padding:9px 23px 9px 12px;
+  border:1px solid #67e8ff9c;box-shadow:0 0 33px #3eaffb20,inset 0 1px 16px #2cb7ff12;
+  background:linear-gradient(125deg,#124162,#112045 85%);
+}
+.team-node.lead strong {font-size:23px;letter-spacing:-.03em}
+.team-node.lead small {color:var(--ice);font-size:14px}
+.team-node.lead svg {width:76px;height:80px}
+.lead::before,.lead::after,.crew::before,.crew>li::before,.crew>li::after {
+  content:"";position:absolute;pointer-events:none;background:var(--wire)
+}
+.lead::before,.lead::after {width:1px;left:50%}
+.lead::before {bottom:100%;height:39px}
+.lead::after {top:100%;height:calc(var(--branch) + 2px)}
+.team-node.lead i {position:absolute;left:calc(50% - 2px);top:100%;width:5px;height:5px;z-index:1;background:#aeffff;border-radius:50%;box-shadow:0 0 9px #5dfaff;animation:route-spark 2.5s ease-in-out infinite}
+@keyframes route-spark {0%{opacity:0;transform:translateY(0)}25%,75%{opacity:1}100%{opacity:0;transform:translateY(var(--branch))}}
+#ai-team .crew {display:grid;position:relative;grid-template-columns:repeat(6,1fr);margin-top:calc(2 * var(--branch));margin-inline:-7px}
+.crew::before {left:8.3333%;right:8.3333%;top:calc(-1 * var(--branch));height:1px;background:linear-gradient(90deg,#6187c7,#63cefc,#9f8ffc)}
+.crew>li {position:relative;padding:0 7px;min-width:0}
+.crew>li::before {width:1px;bottom:100%;height:var(--branch);left:50%}
+.crew>li::after {width:7px;height:7px;top:-3px;left:calc(50% - 3px);border-radius:50%;background:var(--tone);box-shadow:0 0 12px var(--tone)}
+.crew-card {
+  padding:20px 4px 16px;height:100%;border-radius:19px;
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--tone) 13%,transparent),transparent 72%),#0e182f;
+  border:1px solid #80b8ff36;transition:border-color .3s;
+}
+.crew-card:hover {border-color:var(--tone)}
+.crew-card strong {font-size:clamp(14px,1.14vw,17px);letter-spacing:-.02em}
+.crew-card small {color:#bdcce3;font-size:12px}
+.crew li:last-child .crew-card {border-color:#af92ff9c}
+.bot-art {display:block;position:relative;width:80px;margin:0 auto 12px;transition:transform .4s var(--ease)}
+.crew-card:hover .bot-art {transform:translateY(-5px)}
+.bot-art svg:first-child {width:100%;height:auto;filter:hue-rotate(var(--angle))}
+.bot-art .insignia {position:absolute;right:-2px;bottom:2px;border-radius:50%;width:30px;height:30px;padding:6px;background:#091125;border:1px solid var(--tone);color:var(--tone)}
+.team-list {border-radius:18px;border:1px solid var(--edge);overflow:hidden}
+.team-list table {width:100%;table-layout:fixed;background:#0b1429;color:#cedef5;font-size:15px;line-height:1.45}
+.team-list th,.team-list td {padding:15px 20px;overflow-wrap:anywhere}
+.team-list tbody th {font-weight:600;color:white}
+.team-list tr+tr {border-top:1px solid var(--edge)}
+.team-list thead {background:#132947;color:var(--ice)}
+.team-list th:nth-child(1){width:28%}
+.team-list th:nth-child(2){width:24%}
+.team-list tbody tr:hover {background:#132044}
+@media(max-width:991.98px){
+  #ai-team{padding:64px 0 32px}
+  .team-head{flex-direction:column;text-align:center}
+  #ai-team .crew{grid-template-columns:1fr 1fr;gap:14px 32px;margin:var(--branch) auto 0;max-width:505px}
+  .crew::before{width:1px;height:auto;top:0;bottom:calc((100% - 28px)/6);left:50%;right:auto;background:var(--wire)}
+  .crew>li{padding:0}
+  .crew>li::before{height:1px;width:16px;top:50%;bottom:auto;left:100%}
+  .crew>li:nth-child(even)::before{left:-16px}
+  .crew>li::after{left:calc(100% - 4px);top:calc(50% - 3px)}
+  .crew>li:nth-child(even)::after{left:-3px}
+  .crew-card{padding:9px 3px 11px}
+  .bot-art{width:60px;margin-bottom:5px}
+  .bot-art .insignia{width:24px;height:24px;padding:4px}
+  .crew-card strong{font-size:14px}
+  .team-node.lead{padding:5px 12px;max-width:216px;margin-top:30px}
+  .team-node.lead svg{width:63px;height:66px}
+  .team-node.lead strong{font-size:20px}
+  .lead::before{height:31px}
+}
+@media(max-width:575px){
+  .team-list table{font-size:12px}
+  .team-list th,.team-list td{padding:12px 7px}
+  .team-list th:nth-child(1){width:29%}
+  .team-list th:nth-child(2){width:25%}
+  .team-list tbody th{font-weight:600}
+  .crew-card small {font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.team-node.lead i{display:none}.crew-card:hover .bot-art{transform:none}}
     </style>
   </head>
   <body data-spy="scroll" data-target=".site-nav-target" data-offset="200">
@@ -95,6 +207,7 @@
                   <a href="#home-section" class="nav-link">Home</a>
                   
                 </li>
+                <li><a href="#ai-team" class="nav-link">AI Team</a></li>
                 <li><a href="#portfolio-section" class="nav-link">Portfolio</a></li>
                 <li><a href="#about-section" class="nav-link">About</a></li>
                 <li><a href="#services-section" class="nav-link">Skills</a></li>
@@ -174,6 +287,7 @@
             <radialGradient id="arc"><stop stop-color="#ccffff"/><stop offset=".36" stop-color="#26ddff" stop-opacity=".9"/><stop offset="1" stop-color="#007cff" stop-opacity="0"/></radialGradient>
             <linearGradient id="sheen" x2="0" y2="1"><stop stop-color="white" stop-opacity=".6"/><stop offset="1" stop-color="#acdbff" stop-opacity="0"/></linearGradient>
           </defs>
+          <g id="team-robot">
           <ellipse cx="82" cy="150" rx="44" ry="19" fill="url(#arc)" opacity=".6"/>
           <g fill="url(#ceramic)" stroke="#8bb6ed" stroke-width=".7">
             <ellipse cx="82" cy="143" rx="23" ry="7" fill="url(#alloy)"/>
@@ -205,6 +319,7 @@
               <rect x="111" y="49" width="8" height="20" rx="4"/>
             </g>
           </g>
+          </g>
         </svg>
         <div class="container">
           <div class="row align-items-center">
@@ -214,7 +329,9 @@
               <h1 class="heading gsap-reveal-hero">Tabish Syed</h1>
               <h2 class="subheading gsap-reveal-hero">I build autonomous AI teams that work together to automate your business.</h2>
               <a href="#agentops-hq" class="tabz-link">Creator of AgentOps HQ ↓</a>
-              <div class="mt-3"><button type="button" class="btn btn-outline-pill btn-custom-light" id="portfolio-chat-hero-open">Ask about my AI projects ↗</button></div>
+              <div class="mt-3 resume-actions"><button type="button" class="btn btn-outline-pill btn-custom-light" id="portfolio-chat-hero-open">Ask about my AI projects ↗</button>
+                <a class="resume-download" href="Tabish_Syed_Resume.pdf?v=us-hours" download="Tabish_Syed_Resume.pdf">Download Resume ↓</a>
+              </div>
             </div>
 
           </div>
@@ -222,7 +339,7 @@
         </div>
 
 
-        <a href="#portfolio-section" class="mouse-wrap smoothscroll">
+        <a href="#ai-team" class="mouse-wrap smoothscroll">
           <span class="mouse">
             <span class="scroll"></span>
           </span>
@@ -231,6 +348,75 @@
 
       </div>
       <!-- END .cover-v1 -->
+      <section id="ai-team" aria-labelledby="team-title">
+        <div class="container">
+          <div class="team-head">
+            <div><span class="tabz-role">My multi-agent system</span>
+              <h2 class="heading-h2" id="team-title">Meet my AI team</h2>
+            </div>
+            <div class="team-switch" role="group" aria-label="Team view" hidden>
+              <button type="button" aria-pressed="true" aria-controls="team-diagram"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="6" y="1" width="6" height="5" rx="1"/><path d="M9 6v3M4 12V9h10v3"/><rect x="1" y="12" width="6" height="5" rx="1"/><rect x="11" y="12" width="6" height="5" rx="1"/></svg>Diagram</button>
+              <button type="button" aria-pressed="false" aria-controls="team-table"><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="14" rx="2"/><path d="M1 7h16M1 11h16M7 7v9"/></svg>Table</button>
+            </div>
+          </div>
+          <div class="team-chart" id="team-diagram">
+            <div class="team-node"><img src="images/hero-main.png" alt="" width="57" height="57">
+              <span><strong>Tabish Syed</strong><small>AI Agent Architect</small></span>
+            </div>
+            <div class="team-node lead"><svg viewBox="0 0 160 172" aria-hidden="true" focusable="false"><use href="#team-robot"/></svg><span><strong>Robert</strong><small>Primary Agent</small></span><i aria-hidden="true"></i></div>
+            <ul class="crew" aria-label="Agents reporting to Robert">
+              <li style="--tone:#cce6ff;--angle:0deg"><div class="crew-card">
+                <span class="bot-art"><svg viewBox="0 0 160 172" aria-hidden="true" focusable="false"><use href="#team-robot"/></svg><svg class="insignia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0" stroke-linecap="round" aria-hidden="true"><path fill="currentColor" d="M2 2h6.6l5 6.7L19.5 2H22l-7.2 8.2L22.8 22h-6.5l-5.7-8-7 8H1l8.3-9.6zm3.4 1.8 11.9 16.4h2L7.5 3.8Z"/></svg></span><strong>X Agent</strong>
+              </div></li>
+              <li style="--tone:#ff9ade;--angle:118deg"><div class="crew-card">
+                <span class="bot-art"><svg viewBox="0 0 160 172" aria-hidden="true" focusable="false"><use href="#team-robot"/></svg><svg class="insignia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.3" r=".6"/></svg></span><strong>Instagram Agent</strong>
+              </div></li>
+              <li style="--tone:#81baff;--angle:22deg"><div class="crew-card">
+                <span class="bot-art"><svg viewBox="0 0 160 172" aria-hidden="true" focusable="false"><use href="#team-robot"/></svg><svg class="insignia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v10M10 10v10m0-5a5 5 0 0 1 10 0v5" stroke-width="3.5"/><circle cx="4" cy="4.7" r="1.2"/></svg></span><strong>LinkedIn Agent</strong>
+              </div></li>
+              <li style="--tone:#87efcf;--angle:-44deg"><div class="crew-card">
+                <span class="bot-art"><svg viewBox="0 0 160 172" aria-hidden="true" focusable="false"><use href="#team-robot"/></svg><svg class="insignia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 8v8m12-7c0 8-12 2-12 7"/></svg></span><strong>GitHub Agent</strong>
+              </div></li>
+              <li style="--tone:#ffc88c;--angle:-164deg"><div class="crew-card">
+                <span class="bot-art"><svg viewBox="0 0 160 172" aria-hidden="true" focusable="false"><use href="#team-robot"/></svg><svg class="insignia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M9 9v11"/></svg></span><strong>Portfolio Agent</strong>
+              </div></li>
+              <li style="--tone:#bba2ff;--angle:66deg"><div class="crew-card">
+                <span class="bot-art"><svg viewBox="0 0 160 172" aria-hidden="true" focusable="false"><use href="#team-robot"/></svg><svg class="insignia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><strong>Manager Agent</strong><small>Monitors the other agents</small>
+              </div></li>
+            </ul>
+          </div>
+          <div class="team-list" id="team-table" hidden>
+            <table aria-label="AI team hierarchy">
+              <thead><tr><th scope="col">Team member</th><th scope="col">Reports to</th><th scope="col">Focus</th></tr></thead>
+              <tbody>
+            <tr><th scope="row">Tabish Syed</th><td>—</td><td>AI Agent Architect</td></tr>
+            <tr><th scope="row">Robert</th><td>Tabish Syed</td><td>Primary Agent coordinating all six agents</td></tr>
+            <tr><th scope="row">X Agent</th><td>Robert</td><td>X posts</td></tr>
+            <tr><th scope="row">Instagram Agent</th><td>Robert</td><td>Instagram content</td></tr>
+            <tr><th scope="row">LinkedIn Agent</th><td>Robert</td><td>LinkedIn updates</td></tr>
+            <tr><th scope="row">GitHub Agent</th><td>Robert</td><td>Code repositories</td></tr>
+            <tr><th scope="row">Portfolio Agent</th><td>Robert</td><td>Portfolio updates</td></tr>
+            <tr><th scope="row">Manager Agent</th><td>Robert</td><td>Monitors the other agents</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <script>
+        (() => {
+          const controls = document.querySelector('.team-switch');
+          const buttons = controls.querySelectorAll('button');
+          controls.hidden = false;
+          buttons.forEach(button => button.addEventListener('click', () => {
+            buttons.forEach(option => {
+              const active = button === option;
+              option.setAttribute('aria-pressed', String(active));
+              document.getElementById(option.getAttribute('aria-controls')).hidden = !active;
+            });
+          }));
+        })();
+      </script>
+
 
 
       <div class="unslate_co--section" id="portfolio-section">
@@ -437,7 +623,7 @@
                   <div class="exp-stat"><strong>3</strong><span>months</span></div>
                 </div>
               </div>
-              <p class="gsap-reveal"><a href="Tabish_Syed_Resume.pdf" download="Tabish_Syed_Resume.pdf" class="btn btn-outline-pill btn-custom-light">Download my CV</a></p>
+              <p class="gsap-reveal"><a href="Tabish_Syed_Resume.pdf?v=us-hours" download="Tabish_Syed_Resume.pdf" class="btn btn-outline-pill btn-custom-light">Download Resume</a></p>
             </div>
           </div>
         </div>
