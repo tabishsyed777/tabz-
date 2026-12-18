@@ -37,6 +37,24 @@
       @media(max-width:991px) and (max-height:680px) {
         .cover-v1#home-section {background-size:auto 32%;background-position:right bottom}
       }
+      /* Two portrait sizes share the same original photograph. */
+      body .cover-v1#home-section {--size:min(28vw,45vh,415px)}
+      #about-section .about-portrait {max-width:590px;margin:0 auto;filter:drop-shadow(0 12px 34px #1085fa26)}
+      .about-portrait img {display:block;width:100%;height:auto}
+      #home-section .companion {
+        pointer-events:none;position:absolute;z-index:2;
+        width:clamp(90px,calc(var(--size)*.31),129px);
+        top:calc(var(--y) + var(--size)*.37);left:calc(var(--x) - var(--size)*.44);
+        translate:-50% -50%;filter:drop-shadow(0 12px 12px #010b28b0);
+      }
+      @media (prefers-reduced-motion:no-preference) {
+        .companion {animation:hover-bot 5s ease-in-out infinite}
+        @keyframes hover-bot {0%,100%{transform:translateY(3px) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+      }
+      @media(max-width:991.98px) {
+        body .cover-v1#home-section {--size:min(53vw,28svh,265px);--y:calc(100% - var(--size)*.63 - 114px)}
+        #home-section .companion {width:clamp(67px,calc(var(--size)*.34),90px)}
+      }
     </style>
   </head>
   <body data-spy="scroll" data-target=".site-nav-target" data-offset="200">
@@ -142,6 +160,52 @@
           </g>
         </svg>
         <div class="dial" aria-hidden="true"></div>
+        <svg class="companion" viewBox="0 0 160 172" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="ceramic" cx=".66" cy=".23" r=".81">
+              <stop stop-color="#fff"/><stop offset=".37" stop-color="#e2eefb"/><stop offset=".63" stop-color="#9db3d3"/><stop offset=".81" stop-color="#486082"/><stop offset=".94" stop-color="#243760"/><stop offset="1" stop-color="#879cfd"/>
+            </radialGradient>
+            <linearGradient id="alloy" x2=".85" y2=".35">
+              <stop stop-color="#829bc6"/><stop offset=".18" stop-color="#27344d"/><stop offset=".45" stop-color="#111927"/><stop offset=".8" stop-color="#465c79"/><stop offset="1" stop-color="#10172e"/>
+            </linearGradient>
+            <linearGradient id="visor" x2=".25" y2="1">
+              <stop stop-color="#638ab4"/><stop offset=".3" stop-color="#172940"/><stop offset=".6" stop-color="#040915"/><stop offset=".88" stop-color="#091832"/><stop offset="1" stop-color="#275482"/>
+            </linearGradient>
+            <radialGradient id="arc"><stop stop-color="#ccffff"/><stop offset=".36" stop-color="#26ddff" stop-opacity=".9"/><stop offset="1" stop-color="#007cff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="sheen" x2="0" y2="1"><stop stop-color="white" stop-opacity=".6"/><stop offset="1" stop-color="#acdbff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <ellipse cx="82" cy="150" rx="44" ry="19" fill="url(#arc)" opacity=".6"/>
+          <g fill="url(#ceramic)" stroke="#8bb6ed" stroke-width=".7">
+            <ellipse cx="82" cy="143" rx="23" ry="7" fill="url(#alloy)"/>
+            <ellipse cx="82" cy="148" rx="16" ry="2.4" fill="#92ffff"/>
+            <ellipse cx="119" cy="111" rx="11" ry="24" transform="rotate(-28 119 111)"/>
+            <path d="M46 101Q50 83 83 86Q119 84 115 111Q110 147 83 146Q45 146 46 101Z"/>
+            <path d="M56 102Q81 113 113 102" fill="none" stroke="#7286a3"/>
+            <ellipse cx="79" cy="96" rx="29" ry="9" fill="url(#alloy)"/>
+            <circle cx="93" cy="122" r="10" fill="url(#alloy)"/>
+            <circle cx="93" cy="122" r="6" fill="#04284b" stroke="#55efff" stroke-width="2"/>
+            <circle cx="93" cy="122" r="9" fill="url(#arc)"/>
+            <ellipse cx="48" cy="109" rx="13" ry="14" fill="url(#alloy)"/>
+            <ellipse cx="37" cy="118" rx="13" ry="25" transform="rotate(31 37 118)"/>
+          </g>
+          <g transform="rotate(-9 80 57)">
+            <rect x="122" y="40" width="22" height="37" rx="10" fill="url(#alloy)" stroke="#82defe"/>
+            <rect x="22" y="14" width="115" height="83" rx="39" fill="url(#ceramic)" stroke="#b4d7ff"/>
+            <path d="M34 43Q48 21 72 22H101" fill="none" stroke="white" opacity=".78" stroke-linecap="round" stroke-width="2"/>
+            <ellipse cx="28" cy="58" rx="14" ry="21" fill="url(#alloy)"/>
+            <ellipse cx="25" cy="58" rx="9" ry="16" fill="#142946" stroke="#6becff" stroke-width="2"/>
+            <ellipse cx="25" cy="58" rx="6" ry="12" fill="url(#ceramic)"/>
+            <rect x="46" y="30" width="89" height="58" rx="27" fill="url(#visor)" stroke="#415575" stroke-width="2"/>
+            <path d="M54 55Q57 33 79 33H107Q124 34 129 48Q84 42 54 64Z" fill="url(#sheen)" opacity=".53"/>
+            <g fill="url(#arc)">
+              <ellipse cx="81" cy="59" rx="16" ry="22"/><ellipse cx="115" cy="59" rx="15" ry="22"/>
+            </g>
+            <g fill="#bcffff">
+              <rect x="76" y="49" width="10" height="20" rx="5"/>
+              <rect x="111" y="49" width="8" height="20" rx="4"/>
+            </g>
+          </g>
+        </svg>
         <div class="container">
           <div class="row align-items-center">
               
@@ -352,8 +416,8 @@
 
           <div class="row mt-5 justify-content-between">
             <div class="col-lg-7 mb-5 mb-lg-0">
-              <figure class="dotted-bg gsap-reveal-img ">
-              <img src="images/tabz_main.png" alt="Tabish Syed" class="img-fluid">
+              <figure class="about-portrait">
+              <img src="images/hero-main.png" width="1254" height="1254" alt="Tabish Syed" class="img-fluid">
 
               </figure>
             </div>
