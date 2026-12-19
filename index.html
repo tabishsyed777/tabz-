@@ -167,6 +167,15 @@
   .crew-card small {font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.team-node.lead i{display:none}.crew-card:hover .bot-art{transform:none}}
+      #genesis-ai{scroll-margin-top:85px;background:radial-gradient(ellipse at 88% 10%,#313165,transparent 64%),linear-gradient(120deg,#102440,#0a1228);border-color:#859aff70}
+      #genesis-ai h3{font-size:clamp(34px,4vw,52px);letter-spacing:-.05em;margin:0 0 12px}
+      #genesis-ai .preview{display:block;border-radius:12px;overflow:hidden;border:1px solid #91bcfc55;box-shadow:0 18px 40px #03081966}
+      #genesis-ai img{display:block;width:100%;height:auto;transition:transform .5s}
+      #genesis-ai .preview:hover img{transform:scale(1.025)}
+      #genesis-ai .results{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0;border-block:1px solid #9cbaff33;padding:14px 0}
+      #genesis-ai .results span{font-size:13px;line-height:1.5;color:#d0ddfa}
+      #genesis-ai .results b{display:block;color:var(--ice);font-size:23px}
+      #genesis-ai .links{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:14px}
     </style>
   </head>
   <body data-spy="scroll" data-target=".site-nav-target" data-offset="200">
@@ -446,6 +455,29 @@
 
 
             
+            <article class="tabz-feature" id="genesis-ai" aria-labelledby="genesis-title">
+              <div class="row align-items-center">
+                <div class="col-lg-6">
+                  <span class="tabz-role">Featured project · Agent evolution</span>
+                  <h3 class="heading-h3" id="genesis-title">GENESIS AI</h3>
+                  <p>I built GENESIS AI to test which agent configurations work best. It runs candidates through the same benchmarks, checks their answers independently and selects the strongest eligible candidates for the next generation.</p>
+                  <p>With <a href="#agentops-hq">AgentOps HQ</a> enabled, all four agents in an offline budget test were blocked before a single task ran.</p>
+                  <div class="results" aria-label="Local release checks">
+                    <span><b>210</b>Backend tests</span>
+                    <span><b>90.05%</b>Line coverage</span>
+                    <span><b>5</b>Browser tests</span>
+                  </div>
+                  <div class="links"><a href="https://github.com/tabishsyed777/GENESIS-AI">View on GitHub ↗</a>
+                    <a href="https://github.com/tabishsyed777/GENESIS-AI#try-the-governance-demo">Run the demo ↗</a></div>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                  <a class="preview" href="images/genesis-overview.png" data-fancybox="genesis" aria-label="Enlarge GENESIS AI dashboard screenshot">
+                    <img src="images/genesis-overview.png" width="1440" height="900" loading="lazy" alt="GENESIS AI experiment overview dashboard">
+                  </a>
+                </div>
+              </div>
+            </article>
+
             <article class="tabz-feature" id="agentops-hq" aria-labelledby="ops-title" style="scroll-margin-top:100px">
               <span class="tabz-role">Featured project · AgentOps HQ</span>
               <h3 class="heading-h3" id="ops-title">When AI agents do the work, who manages the team?</h3>
@@ -612,7 +644,7 @@
               <p class="lead">That’s exactly what I build.</p>
               <p>As an AI Systems Architect, I design autonomous AI teams around the way your business works. Each agent has a specific job and knows when to pass the work along.</p>
               <p>Imagine a new customer inquiry. One agent researches the company. Another analyzes the request. A third prepares a response. A coordinating agent tracks progress and brings you in when a decision needs your judgment.</p>
-              <p>I build the workflows that connect these agents and the tools that help people manage them. With <a class="tabz-link" href="#agentops-hq">AgentOps HQ</a>, you can see what each agent did, what it cost and why a decision was made.</p>
+              <p>I built <a class="tabz-link" href="#genesis-ai">GENESIS AI</a> to compare agent configurations and test how they perform across generations. With <a class="tabz-link" href="#agentops-hq">AgentOps HQ</a>, you can see what each agent did, what it cost and why a decision was made.</p>
               <p>My goal is to give people more time to think, create and lead. If you could hand off one recurring task tomorrow, what would it be?</p>
               <p><a class="tabz-link" href="#contact-section">Let’s talk about your workflow →</a> · <a class="tabz-link" href="https://github.com/tabishsyed777?tab=repositories">My GitHub projects ↗</a></p>
               <div class="experience-block gsap-reveal">
@@ -874,7 +906,7 @@
 
     <script src="js/scripts-dist.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/chatbot.js?v=ff0aeab"></script>
+    <script src="js/chatbot.js?v=genesis1"></script>
     <script>
       // Keep pointer effects local to the hovered card, one update per frame.
       (() => {
